@@ -1,0 +1,26 @@
+
+---
+- name: Install Apache Web Server
+  hosts: localhost
+  become: yes
+  tasks:
+
+    - name: Stop Nginx to free port 80
+      ansible.builtin.service:
+        name: nginx
+        state: stopped
+
+    - name: Update the package list
+      ansible.builtin.apt:
+        update_cache: yes
+
+    - name: Install Apache
+      ansible.builtin.apt:
+        name: apache2
+        state: present
+
+    - name: Start and enable Apache service
+      ansible.builtin.service:
+        name: apache2
+        state: started
+        enabled: yes

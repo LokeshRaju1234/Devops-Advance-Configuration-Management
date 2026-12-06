@@ -1,0 +1,9 @@
+---
+-  name:  My First Ansible Practicle
+   hosts:  local
+   gather_facts:  no
+
+   tasks:
+     -  name: Print Hello World message
+        ansible.builtin.debug:
+           msg:  "Hello World! This is my first Ansible practical."

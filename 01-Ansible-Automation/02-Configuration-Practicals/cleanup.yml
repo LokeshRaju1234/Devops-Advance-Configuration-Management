@@ -1,0 +1,10 @@
+---
+- name: Cleanup
+  hosts: local
+  gather_facts: no
+
+  tasks:
+    - name: Remove the demo directory
+      ansible.builtin.file:
+        path: /tmp/ansible_demo
+        state: absent

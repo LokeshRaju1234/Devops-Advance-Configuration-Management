@@ -1,0 +1,34 @@
+---
+- name: Practicle 2 - Create Directory and Files
+  hosts: local
+  gather_facts: no
+
+  vars:
+   student_name: "Rahul"
+   base_dir: "/tmp/ansible_demo"
+
+  tasks:
+   - name: Create a directory
+     ansible.builtin.file:
+      path: "{{ base_dir }}"
+      state: directory
+      mode: '0755'
+
+   - name: Create a file with content
+     ansible.builtin.copy:
+      dest: "{{ base_dir }}/welcome.txt"
+      content: |
+       Hello {{ student_name }}
+       This file was created using Ansible.
+      mode: '0644'
+
+   - name: Create an empty file
+     ansible.builtin.file:
+      path: "{{ base_dir }}/empty.txt"
+      state: touch
+
+   - name: Show a confirmation message
+     ansible.builtin.debug:
+      msg: "Files created successfully in {{ base_dir }}"
+
+ 

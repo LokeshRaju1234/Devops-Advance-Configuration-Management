@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= @portal_name %></title>
+</head>
+
+<body>
+
+<h1><%= @company_message %></h1>
+
+<h2><%= @portal_name %></h2>
+
+<p>
+  <strong>Department:</strong>
+  <%= @department %>
+</p>
+
+<p>
+  <strong>Hostname:</strong>
+  <%= @hostname %>
+</p>
+
+<p>
+  <strong>IP Address:</strong>
+  <%= @ip_address %>
+</p>
+
+<p>
+  <strong>Operating System:</strong>
+  <%= @os_name %>
+</p>
+
+<p>
+  This portal is deployed automatically using Puppet.
+</p>
+
+</body>
+</html>

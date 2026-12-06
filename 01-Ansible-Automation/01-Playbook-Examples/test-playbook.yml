@@ -1,0 +1,6 @@
+---
+- name: Test Ansible Playbook
+  hosts: localhost
+  tasks:
+    - name: Ping the host
+      ansible.builtin.ping:
